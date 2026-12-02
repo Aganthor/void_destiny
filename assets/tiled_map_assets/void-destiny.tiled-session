@@ -1,35 +1,12 @@
 {
-    "Map/SizeTest": {
-        "height": 4300,
-        "width": 2
-    },
-    "activeFile": "overworld_map.tmx",
-    "automapping.whileDrawing": true,
+    "activeFile": "tilesets/FDR_Overworld_Water.tsx",
     "expandedProjectPaths": [
-        "map_rules",
         ".",
+        "rules",
         "tilesets",
-        "rules"
+        "map_rules"
     ],
-    "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
-        "/home/lucb/programming/godot/projects/Void-Destiny/assets/test/tiled_map_assets/overworld_map.tmx": {
-            "scale": 1.5929199218749999,
-            "selectedLayer": 0,
-            "viewCenter": {
-                "x": 511.9529166538946,
-                "y": 255.81951383992893
-            }
-        },
-        "/home/lucb/programming/godot/projects/Void-Destiny/assets/test/tiled_map_assets/tilesets/FDR_Overworld.tsx": {
-            "scaleInDock": 1
-        },
-        "/home/lucb/programming/godot/projects/Void-Destiny/assets/test/tiled_map_assets/tilesets/FDR_Overworld_Ground.tsx": {
-            "scaleInDock": 1
-        },
-        "/home/lucb/programming/godot/projects/Void-Destiny/assets/test/tiled_map_assets/tilesets/FDR_Overworld_Water.tsx": {
-            "scaleInDock": 1
-        },
         ":/automap-tiles.tsx": {
             "scaleInDock": 1
         },
@@ -38,11 +15,11 @@
             "scaleInEditor": 1
         },
         "begin_game_spawn_cave.tmx": {
-            "scale": 3,
+            "scale": 1,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 513.6666666666666,
-                "y": 238.66666666666666
+                "x": 418,
+                "y": 271
             }
         },
         "map_rules/cave_rules.tmx": {
@@ -54,11 +31,11 @@
             }
         },
         "overworld_map.tmx": {
-            "scale": 3,
-            "selectedLayer": 0,
+            "scale": 1.5,
+            "selectedLayer": 4,
             "viewCenter": {
-                "x": 244.8333333333333,
-                "y": 270.5
+                "x": 278,
+                "y": 284
             }
         },
         "rules/cave_rules.tmx": {
@@ -83,44 +60,25 @@
             "scaleInEditor": 2
         },
         "tilesets/FDR_Overworld_Water.tsx": {
-            "scaleInDock": 4,
+            "scaleInDock": 1,
             "scaleInEditor": 2
         }
     },
-    "last.imagePath": "C:/Users/bergeronl/Documents/programmation/rust/void_destiny/assets/tiled_map_assets/tilesets",
-    "last.worldFilePath": "C:/Users/bergeronl/Documents/programmation/rust/void_destiny/assets/tiled_map_assets",
-    "loadedWorlds": [
-        "C:/Users/bergeronl/Documents/programmation/rust/void_destiny/assets/tiled_map_assets/void_destiny_world.world",
-        "C:/Users/bergeronl/Documents/programmation/rust/void_destiny/assets/tiled_map_assets/void_destiny_world.world"
-    ],
-    "map.height": 32,
-    "map.lastUsedFormat": "tmx",
-    "map.tileHeight": 16,
-    "map.tileWidth": 16,
-    "map.width": 64,
     "openFiles": [
         "overworld_map.tmx",
         "tilesets/FDR_Overworld_Ground.tsx",
         "tilesets/FDR_Overworld.tsx",
         "tilesets/FDR_Overworld_Water.tsx"
     ],
-    "project": "void-destiny.tiled-project",
     "recentFiles": [
-        "tilesets/FDR_Overworld_Water.tsx",
-        "tilesets/FDR_Overworld.tsx",
-        "tilesets/FDR_Overworld_Ground.tsx",
         "overworld_map.tmx",
-        "/home/lucb/programming/godot/projects/Void-Destiny/assets/test/tiled_map_assets/overworld_map.tmx",
+        "tilesets/FDR_Overworld_Ground.tsx",
+        "tilesets/FDR_Overworld.tsx",
+        "tilesets/FDR_Overworld_Water.tsx",
         "map_rules/cave_rules.tmx",
         "tilesets/FDR_Caves.tsx",
         "begin_game_spawn_cave.tmx",
         "rules/cave_rules.tmx",
         "C:/Users/bergeronl/Documents/programmation/assets/lpc-terrains/lpc-terrains/terrain-v7.tsx"
-    ],
-    "tileset.lastUsedFormat": "tsx",
-    "tileset.tileSize": {
-        "height": 16,
-        "width": 16
-    },
-    "tileset.useTransparentColor": true
+    ]
 }
