@@ -14,28 +14,39 @@
             "scaleInDock": 1,
             "scaleInEditor": 1
         },
+        "C:/Users/bergeronl/Documents/programmation/rust/bevy_ecs_tiled/assets/demo_topdown/house.tmx": {
+            "scale": 1.2369791666666665,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 384.00000000000006,
+                "y": 287.7978947368422
+            }
+        },
+        "C:/Users/bergeronl/Documents/programmation/rust/bevy_ecs_tiled/assets/demo_topdown/tilesets/sokoban.tsx": {
+            "scaleInDock": 1
+        },
         "begin_game_spawn_cave.tmx": {
             "scale": 3,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 512,
-                "y": 256
+                "x": 162,
+                "y": 148.33333333333334
             }
         },
         "map_rules/cave_rules.tmx": {
             "scale": 1,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 512,
-                "y": 256
+                "x": 625,
+                "y": 255
             }
         },
         "overworld_map.tmx": {
             "scale": 1.5,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 530.6666666666666,
-                "y": 359.33333333333326
+                "x": 512,
+                "y": 256
             }
         },
         "rules/cave_rules.tmx": {
@@ -73,6 +84,7 @@
     ],
     "project": "void-destiny.tiled-project",
     "recentFiles": [
+        "C:/Users/bergeronl/Documents/programmation/rust/bevy_ecs_tiled/assets/demo_topdown/house.tmx",
         "begin_game_spawn_cave.tmx",
         "tilesets/FDR_Overworld_Water.tsx",
         "overworld_map.tmx",
