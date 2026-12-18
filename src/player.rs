@@ -37,78 +37,64 @@ impl Plugin for PlayerPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(SpritesheetAnimationPlugin::default())
             .add_systems(Startup, spawn_caracter)
-            //.add_systems(PreUpdate, try_move_player)
+            .add_systems(PreUpdate, try_move_player)
             .add_systems(Update, (move_player, update_camera).chain())
             .add_systems(Update, zoom_map.run_if(in_state(GameState::GameRunning)));
     }
 }
 
-// fn try_move_player(
-//     keyboard: Res<ButtonInput<KeyCode>>,
-//     library: Res<AnimationLibrary>,
-//     time: Res<Time>,
-//     mut player_query: Query<(&mut Sprite, &mut SpritesheetAnimation, &Transform, &Player)>,
-//     mut move_event: MessageWriter<MoveEvent>,
-// ) {
-//     let mut direction = Vec3::ZERO;
-//     let Ok((mut _sprite, mut animation, player_transform, player)) = player_query.single_mut()
-//     else {
-//         return;
-//     };
-//     let mut player_move_event = MoveEvent {
-//         origin: Some(player_transform.translation),
-//         destination: None,
-//     };
-//     let mut send_event = false;
-//     let mut destination = player_transform.translation;
+fn try_move_player(
+    keyboard: Res<ButtonInput<KeyCode>>,
+    player_animations: Res<PlayerAnimations>,
+    time: Res<Time>,
 
-//     if keyboard.pressed(KeyCode::KeyA) {
-//         if let Some(run_animation_id) = library.animation_with_name("run_left") {
-//             if animation.animation_id != run_animation_id {
-//                 animation.switch(run_animation_id);
-//             }
-//         }
-//         destination.x -= player.speed * player.size * time.delta_secs();
-//         send_event = true;
-//         direction -= Vec3::new(1.0, 0.0, 0.0);
-//     } else if keyboard.pressed(KeyCode::KeyD) {
-//         if let Some(run_animation_id) = library.animation_with_name("run_right") {
-//             if animation.animation_id != run_animation_id {
-//                 animation.switch(run_animation_id);
-//             }
-//         }
-//         destination.x += player.speed * player.size * time.delta_secs();
-//         send_event = true;
-//         direction += Vec3::new(1.0, 0.0, 0.0);
-//     } else if keyboard.pressed(KeyCode::KeyS) {
-//         if let Some(run_animation_id) = library.animation_with_name("run_down") {
-//             if animation.animation_id != run_animation_id {
-//                 animation.switch(run_animation_id);
-//             }
-//         }
-//         destination.y -= player.speed * player.size * time.delta_secs();
-//         send_event = true;
-//         direction -= Vec3::new(0.0, 1.0, 0.0);
-//     } else if keyboard.pressed(KeyCode::KeyW) {
-//         if let Some(run_animation_id) = library.animation_with_name("run_up") {
-//             if animation.animation_id != run_animation_id {
-//                 animation.switch(run_animation_id);
-//             }
-//         }
-//         destination.y += player.speed * player.size * time.delta_secs();
-//         send_event = true;
-//         direction += Vec3::new(0.0, 1.0, 0.0);
-//     }
-//     if keyboard.any_just_released([KeyCode::KeyA, KeyCode::KeyS, KeyCode::KeyD, KeyCode::KeyW]) {
-//         send_event = false;
-//         // Need to create an idle animation!
-//     }
+    mut player_query: Query<(&mut Sprite, &mut SpritesheetAnimation, &Transform, &Player)>,
+    mut move_event: MessageWriter<MoveEvent>,
+) {
+    let mut direction = Vec3::ZERO;
+    let Ok((mut _sprite, mut animation, player_transform, player)) = player_query.single_mut()
+    else {
+        info!("Failed to get single_mut in try_move_player.");
+        return;
+    };
+    let mut player_move_event = MoveEvent {
+        origin: Some(player_transform.translation),
+        destination: None,
+    };
+    let mut send_event = false;
+    let mut destination = player_transform.translation;
 
-//     if send_event {
-//         player_move_event.destination = Some(destination);
-//         move_event.write(player_move_event);
-//     }
-// }
+    if keyboard.pressed(KeyCode::KeyA) {
+        animation.switch(player_animations.run_left.clone());
+        destination.x -= player.speed * player.size * time.delta_secs();
+        send_event = true;
+        direction -= Vec3::new(1.0, 0.0, 0.0);
+    } else if keyboard.pressed(KeyCode::KeyD) {
+        animation.switch(player_animations.run_right.clone());
+        destination.x += player.speed * player.size * time.delta_secs();
+        send_event = true;
+        direction += Vec3::new(1.0, 0.0, 0.0);
+    } else if keyboard.pressed(KeyCode::KeyS) {
+        animation.switch(player_animations.run_down.clone());
+        destination.y -= player.speed * player.size * time.delta_secs();
+        send_event = true;
+        direction -= Vec3::new(0.0, 1.0, 0.0);
+    } else if keyboard.pressed(KeyCode::KeyW) {
+        animation.switch(player_animations.run_up.clone());
+        destination.y += player.speed * player.size * time.delta_secs();
+        send_event = true;
+        direction += Vec3::new(0.0, 1.0, 0.0);
+    }
+    if keyboard.any_just_released([KeyCode::KeyA, KeyCode::KeyS, KeyCode::KeyD, KeyCode::KeyW]) {
+        send_event = false;
+        // Need to create an idle animation!
+    }
+
+    if send_event {
+        player_move_event.destination = Some(destination);
+        move_event.write(player_move_event);
+    }
+}
 
 fn update_camera(
     mut camera: Single<&mut Transform, (With<Camera2d>, Without<Player>)>,
@@ -178,14 +164,12 @@ fn spawn_caracter(
         run_up: run_up_anim_handle,
     });
 
-    // // Spawn the player sprite with the animations
-    // let atlas = TextureAtlas {
-    //     layout: atlas_layouts.add(Spritesheet::new(3, 4).atlas_layout(32, 32)),
-    //     ..default()
-    // };
+    let sprite = spritesheet
+        .with_size_hint(96, 128)
+        .sprite(&mut atlas_layouts);
 
     let mut player = commands.spawn((
-        Sprite::from_image(image),
+        sprite,
         SpritesheetAnimation::new(run_down_anim_handle),
         Transform::from_translation(Vec3::Z * 10.0) * Transform::from_scale(Vec3::splat(1.0)),
     ));
@@ -202,6 +186,7 @@ fn move_player(
 ) {
     for event in valid_move.read() {
         if event.destination.is_none() {
+            info!("Event destination is None.");
             return;
         }
         if event.legal_move {
