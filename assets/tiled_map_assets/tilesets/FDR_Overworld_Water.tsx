@@ -37,6 +37,18 @@
    <frame tileid="95" duration="100"/>
   </animation>
  </tile>
+ <tile id="12">
+  <animation>
+   <frame tileid="12" duration="100"/>
+   <frame tileid="15" duration="100"/>
+   <frame tileid="18" duration="100"/>
+   <frame tileid="21" duration="100"/>
+   <frame tileid="96" duration="100"/>
+   <frame tileid="99" duration="100"/>
+   <frame tileid="102" duration="100"/>
+   <frame tileid="105" duration="100"/>
+  </animation>
+ </tile>
  <tile id="49">
   <animation>
    <frame tileid="49" duration="100"/>
