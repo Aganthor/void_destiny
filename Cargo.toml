@@ -10,8 +10,9 @@ run = "cargo run"
 build = "cargo build --debug"
 
 [dependencies]
+avian2d = "0.8.0"
 bevy = { version = "0.20.1", features = ["bevy_dev_tools"] }
-bevy_ecs_tiled = "0.16.0"
+bevy_ecs_tiled = { version = "0.16.0", features = ["avian"] }
 bevy_ecs_tilemap = { version = "0.20.0" }
 bevy-inspector-egui = "0.38.0"
 bevy_spritesheet_animation = "8.0.1"
